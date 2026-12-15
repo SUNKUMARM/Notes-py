@@ -1,0 +1,135 @@
+<div class="container">
+
+  <h1>📝 Notes App</h1>
+  <p class="subtitle">FastAPI Notes Project</p>
+
+  <!-- ================= AUTH SECTION ================= -->
+
+  <div id="auth-section" class="card" *ngIf="!isLoggedIn">
+
+    <div class="tabs">
+      <button
+        type="button"
+        [class.active]="authMode === 'login'"
+        (click)="setAuthMode('login')"
+      >
+        Login
+      </button>
+
+      <button
+        type="button"
+        [class.active]="authMode === 'register'"
+        (click)="setAuthMode('register')"
+      >
+        Register
+      </button>
+    </div>
+
+    <form (ngSubmit)="submitAuth()" #authForm="ngForm">
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Email"
+        required
+      >
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Password"
+        required
+      >
+
+      <button type="submit" [disabled]="authForm.invalid">
+        {{ authMode === 'login' ? 'Login' : 'Register' }}
+      </button>
+    </form>
+
+    <p class="message" [class.error]="authError" *ngIf="authMessage">
+      {{ authMessage }}
+    </p>
+
+  </div>
+
+  <!-- ================= NOTES SECTION ================= -->
+
+  <div id="notes-section" *ngIf="isLoggedIn">
+
+    <div class="user-bar">
+      <div>
+        <h2>Your Notes</h2>
+        <p id="user-email">{{ userEmail }}</p>
+      </div>
+
+      <button type="button" class="logout" (click)="logout()">
+        Logout
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>{{ isEditing ? 'Update Note' : 'Create Note' }}</h2>
+
+      <form (ngSubmit)="submitNote()" #noteForm="ngForm">
+        <input
+          type="text"
+          name="noteTitle"
+          [(ngModel)]="noteTitle"
+          placeholder="Note title"
+          required
+        >
+
+        <textarea
+          name="noteContent"
+          [(ngModel)]="noteContent"
+          placeholder="Write your note..."
+          rows="5"
+          required
+        ></textarea>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="noteForm.invalid">
+            {{ isEditing ? 'Update Note' : 'Create Note' }}
+          </button>
+
+          <button
+            type="button"
+            class="cancel"
+            *ngIf="isEditing"
+            (click)="cancelEdit()"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+
+      <p class="message" [class.error]="noteError" *ngIf="noteMessage">
+        {{ noteMessage }}
+      </p>
+    </div>
+
+    <div id="notes-list">
+      <div class="note-card card" *ngFor="let note of notes">
+        <div class="note-header">
+          <h3>{{ note.title }}</h3>
+          <div class="note-actions">
+            <button type="button" class="edit" (click)="editNote(note)">
+              Edit
+            </button>
+            <button type="button" class="delete" (click)="deleteNote(note)">
+              Delete
+            </button>
+          </div>
+        </div>
+        <p class="note-content">{{ note.content }}</p>
+      </div>
+
+      <p class="empty" *ngIf="notes.length === 0">
+        No notes yet. Create your first note above.
+      </p>
+    </div>
+
+  </div>
+
+</div>
