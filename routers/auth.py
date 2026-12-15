@@ -30,7 +30,7 @@ def register(
     hashed_password = hash_password(user.password)
     new_user = User(
         email=user.email,
-        password=hashed_password
+        hashed_password=hashed_password
     )
     db.add(new_user)
     db.commit()

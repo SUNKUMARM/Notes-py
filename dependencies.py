@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models import User
-from auth import verify_access_token
+from auth import verify_token as verify_access_token
 
 
 oauth2_scheme = OAuth2PasswordBearer(
